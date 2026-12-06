@@ -541,6 +541,7 @@ def download_content(request: HttpRequest, post_id: int) -> HttpResponse:
         return resp
 
 
+@login_required
 def send_to_wp(request: HttpRequest, post_id: int) -> HttpResponse:
     if request.method == "GET":
         post = get_object_or_404(Post, id=post_id)
